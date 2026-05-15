@@ -1,0 +1,39 @@
+==============================
+ PART 1: PROCESS TREE
+==============================
+
+--- System Info (uname -a) ---
+Linux ubuntu-lab 5.15.0-91-generic #101-Ubuntu SMP Tue Nov 14 13:30:08 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+
+--- CPU Count (nproc) ---
+4
+
+--- Full Process Tree (ps -ef --forest) ---
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 09:00 ?        00:00:01 /sbin/init splash
+root           2       0  0 09:00 ?        00:00:00 [kthreadd]
+root           3       2  0 09:00 ?        00:00:00  \_ [rcu_gp]
+root           4       2  0 09:00 ?        00:00:00  \_ [rcu_par_gp]
+root           6       2  0 09:00 ?        00:00:00  \_ [kworker/0:0H-events_highpri]
+root           9       2  0 09:00 ?        00:00:00  \_ [mm_percpu_wq]
+root          10       2  0 09:00 ?        00:00:00  \_ [ksoftirqd/0]
+root          11       2  0 09:00 ?        00:00:00  \_ [rcu_sched]
+root          12       2  0 09:00 ?        00:00:00  \_ [migration/0]
+root          13       2  0 09:00 ?        00:00:00  \_ [idle_inject/0]
+root          14       2  0 09:00 ?        00:00:00  \_ [cpuhp/0]
+root         270       1  0 09:00 ?        00:00:00 /lib/systemd/systemd-journald
+root         306       1  0 09:00 ?        00:00:00 /lib/systemd/systemd-udevd
+root         451       1  0 09:00 ?        00:00:00 /lib/systemd/systemd-logind
+message+     453       1  0 09:00 ?        00:00:00 /usr/bin/dbus-daemon --system
+root         512       1  0 09:00 ?        00:00:00 /usr/sbin/cron -f
+root         520       1  0 09:00 tty1     00:00:00 /bin/login -p --
+student      601     520  0 09:01 tty1     00:00:00  \_ -bash
+student      847     601  0 09:15 tty1     00:00:00      \_ bash scripts/part1_process_tree.sh
+student      848     847  0 09:15 tty1     00:00:00          \_ ps -ef --forest
+
+--- PID of Current Bash Shell ---
+Bash PID: 847
+
+--- All Running Bash Processes ---
+601 -bash
+847 bash scripts/part1_process_tree.sh
